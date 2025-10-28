@@ -1,0 +1,23 @@
+/* 全体エラーメッセージ（max-width: 100% の上書き） */
+.global-error {
+    text-align: center;
+    max-width: 100%;
+}
+
+/* 入力制約のヒント */
+.password-hint {
+    font-size: 0.85rem;
+    color: #6c757d;
+    margin-top: -10px;
+    margin-bottom: 30px;
+    text-align: left;
+    line-height: 1.5;
+}
+
+/* 必須マークのスタイルを定義 */
+.required-mark {
+    color: #dc3545; /* 赤色 */
+    font-size: 0.75rem; /* 小さめの文字 */
+    font-weight: 700;
+    margin-left: 5px;
+}

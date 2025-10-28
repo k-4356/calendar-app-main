@@ -1,0 +1,34 @@
+/* アカウント編集完了画面の固有CSS */
+
+/* コンテナ全体 */
+.container {
+    padding: 40px 20px;
+    background-color: white; /* 共通CSSの .container-account に近い色を設定 */
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    width: 90%; 
+    max-width: 400px; /* 固有の設定 */
+    margin: 50px auto; 
+    text-align: center;
+}
+
+/* タイトル (h2) */
+.container h2 {
+    color: #252a34;
+    margin-bottom: 30px;
+    font-size: 1.8rem; /* 固有の設定 */
+    font-weight: 700;
+    text-align: center;
+}
+
+/* フォーム（ボタンを囲む要素） */
+.container form {
+    /* 中央寄せを確実にし、ボタンの最大幅をここで制御 */
+    width: 100%; 
+    max-width: 150px;
+    margin: 0 auto; /* フォーム全体中央寄せ */
+}
+
+.back-link:active {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* シャドウのみ上書き */
+}

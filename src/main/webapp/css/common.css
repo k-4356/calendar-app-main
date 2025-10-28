@@ -1,0 +1,271 @@
+body,
+html {
+    min-width: 1200px;
+    min-height: 700px;
+    color: #252a34;
+}
+
+header {
+    background-color: #08d9d6;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 70px; /* 固定の高さに変更 */
+    padding-right: 70px;
+    padding-left: 18px;
+    min-width: 1200px;
+}
+
+header .icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+header svg {
+    height: 40px; /* 固定の高さに変更 */
+    width: 40px; /* 固定の高さに変更 */
+    color: #252a34;
+    transition: color 0.3s ease; /* ホバー効果のトランジションを追加 */
+}
+
+header .icon:hover svg {
+    color: #555a64; /* ホバー時の色を少し明るい灰色に変更 */
+}
+
+header a {
+    color: #252a34;
+    font-size: 16px;
+    text-decoration: none;
+}
+
+#notifyBtn .icon {
+    position: relative;
+}
+
+.notification-dropdown-container {
+    position: relative;
+}
+
+header button {
+    color: #252a34;
+    font-size: 16px;
+    text-decoration: none;
+    background-color: unset;
+    border: unset;
+    cursor: pointer;
+}
+
+.badge {
+    background: #ff2e63;
+    color: white;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    font-size: 12px;
+    position: absolute;
+    top: 0;
+    right: 0;
+    transform: translate(15%, 0%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 104%;
+    left: -70%;
+    background: white;
+    border: 1px solid #ccc;
+    z-index: 1000;
+    padding: 10px;
+    width: 300px;
+    height: 600px;
+    overflow-y: scroll;
+}
+
+.dropdown-menu li {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+    list-style: none;
+}
+
+.notification-msg {
+    display: flex;
+    justify-content: flex-start;
+    gap: 10px;
+    align-items: center;
+}
+
+.notification-mark {
+    color: #08d9d6;
+    font-size: 10px;
+}
+
+.notification-time {
+    font-size: 10px;
+    text-align: right;
+}
+
+.dropdown-menu li:last-child {
+    border-bottom: none;
+}
+
+.dropdown-menu li:hover {
+    background-color: #f0f0f0;
+}
+
+.dropdown-menu li a {
+    display: block;
+    color: #252a34;
+    text-decoration: none;
+}
+
+.dropdown-menu[hidden] {
+    display: none;
+}
+
+.nav-items {
+    display: flex;
+    list-style: none;
+    gap: 45px;
+    align-items: center;
+}
+
+header li form {
+    display: inline-block;
+}
+
+header nav ul li form button {
+    background-color: #ff2e63;
+    color: white;
+    border: none;
+    padding: 10px 18px; /* 固定の高さに合わせて調整 */
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 18px; /* 固定の高さに合わせて調整 */
+    transition: background-color 0.3s ease;
+}
+
+header nav ul li form button:hover {
+    background-color: #e02a58; /* ホバー時の色を少し暗くする */
+}
+
+main {
+    display: flex;
+}
+
+aside {
+    width: 80px;
+    min-width: 80px;
+    background-color: #eaeaea;
+    margin-right: 20px;
+    height: 90vh;
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+    padding: 30px 0;
+}
+
+aside .icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+aside svg {
+    height: 40px;
+    /* 固定の高さに変更 */
+    width: 40px;
+    /* 固定の高さに変更 */
+    color: #252a34;
+    transition: color 0.3s ease;
+    /* ホバー効果のトランジションを追加 */
+}
+
+aside .icon:hover svg {
+    color: #555a64;
+    /* ホバー時の色を少し明るい灰色に変更 */
+}
+
+aside a {
+    color: #252a34;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.event-plus {
+    border-radius: 10px;
+    background-color: #08d9d6;
+    height: 55px;
+    width: 55px;
+    transition: background-color 0.3s ease;
+    /* 背景色のトランジションを追加 */
+}
+
+.event-plus:hover {
+    background-color: #00b8d4;
+    /* ホバー時の背景色を少し暗くする */
+}
+
+.fc-event-title,
+.fc-event-time {
+    color: #252a34;
+}
+
+.fc-daygrid-block-event .fc-event-time {
+    color: white;
+}
+.fc-sticky {
+    color: white;
+}
+
+.fc-myText-button {
+    background: none !important;
+    border: none !important;
+    color: #252a34 !important;
+    cursor: default !important;
+    font-weight: bold !important;
+    font-size: 24px !important;
+    padding: 0 !important;
+    text-decoration: underline !important;
+    text-decoration-color: #ff2e63 !important;
+}
+
+/* Tippy.js light-border theme styles */
+.tippy-box[data-theme~="light-border"] {
+    background-color: #fff;
+    color: #333;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+    padding: 8px 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.event-tooltip-title {
+    font-size: 16px;
+}
+
+.tippy-box[data-theme~="light-border"][data-placement^="top"] > .tippy-arrow {
+    border-top-color: #ccc;
+}
+
+.tippy-box[data-theme~="light-border"][data-placement^="bottom"]
+    > .tippy-arrow {
+    border-bottom-color: #ccc;
+}
+
+.tippy-box[data-theme~="light-border"][data-placement^="left"] > .tippy-arrow {
+    border-left-color: #ccc;
+}
+
+.tippy-box[data-theme~="light-border"][data-placement^="right"] > .tippy-arrow {
+    border-right-color: #ccc;
+}
+
+.tippy-box[data-theme~="light-border"] > .tippy-backdrop {
+    background-color: #fff;
+}

@@ -1,0 +1,26 @@
+/* コンテナ全体 */
+.container {
+    /* max-width のみ上書き */
+    background-color: white; /* 共通CSSの .container-account に近い色を設定 */
+    padding: 40px 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* 共通のシャドウよりも強く設定 */
+    width: 90%; 
+    max-width: 400px; /* 固有の設定 */
+    margin: 50px auto; 
+    text-align: center;
+}
+
+/* タイトル (h2) */
+.container h2 {
+    /* 共通 h2 のスタイルを継承し、margin-bottomのみ上書き */
+    margin-bottom: 30px; 
+}
+
+/* フォーム（ボタンを囲む要素） */
+.container form {
+    /* 共通CSSの .standard-btn を中央に配置するための設定 */
+    width: 100%;
+    max-width: 300px; 
+    margin: 0 auto;
+}

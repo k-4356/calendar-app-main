@@ -1,0 +1,66 @@
+/* editAccountCheck.css */
+
+/* フォームエラー部分に表示する確認メッセージのスタイル */
+.confirm-message-box {
+    /* error-boxの代わりに、確認用のスタイルを独自に適用 */
+    padding: 10px 20px;
+    margin-bottom: 30px;
+    border-radius: 8px;
+    font-weight: 600;
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+    
+    /* 赤文字の強調 */
+    color: var(--error-color, #dc3545); 
+    border: 1px solid #f5c6cb;
+    background-color: #f8d7da;
+}
+
+.confirm-message-box p {
+    margin: 0;
+}
+
+/* データ表示エリアのコンテナ */
+.data-display-area {
+    width: 90%;
+    max-width: 400px; /* 表示エリアの最大幅を調整 */
+    margin: 0 auto 30px auto;
+    text-align: left;
+}
+
+/* 各データ行 (ラベルと値) */
+.data-group {
+    display: flex;
+    justify-content: space-between; /* ラベルと値を左右に広げる */
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px dashed #cccccc;
+}
+
+/* 最後の要素だけボーダーを削除 */
+.data-group:last-child {
+    border-bottom: none;
+}
+
+.data-label {
+    font-weight: 500;
+    color: #555555;
+    width: 150px; /* ラベルの幅を固定 */
+    flex-shrink: 0;
+    margin-right: 20px;
+}
+
+.data-value {
+    flex-grow: 1;
+    font-weight: 700;
+    color: var(--text-color, #333333);
+    text-align: right;
+    word-break: break-all; /* 長いメールアドレス対応 */
+}
+
+/* ボタンを並列にするための調整 (JSPでフォームをインライン化) */
+.inline-form {
+    display: flex;
+    width: 100%;
+}

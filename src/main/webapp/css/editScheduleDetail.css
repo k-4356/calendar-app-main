@@ -1,0 +1,208 @@
+/*============================
+  カレンダーとフォームの横並び
+============================*/
+/*.calendar-edit-wrapper {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: flex-start;
+    padding: 20px;
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}*/
+
+/*============================
+  カレンダー部分（大きさ変更なし）
+============================*/
+.container {
+    width: 700px;
+    min-width: 580px;
+    font-size: 1rem;
+}
+
+#calendar {
+    font-size: 1rem;
+}
+
+/*============================
+  フォーム部分（小さくコンパクトに）
+============================*/
+.right-space.edit-area {
+    width: 500px;
+    min-width: 500px;
+    padding: 20px;
+    background-color: #fff;
+    box-shadow: 0 0 6px rgba(0,0,0,0.1);
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+}
+
+/* --- タイトルとゴミ箱アイコンの横並び --- */
+.title-with-delete {
+    display: flex;
+    justify-content: space-between; /* 両端に配置 */
+    align-items: center; /* 垂直方向中央揃え */
+    margin-bottom: 20px; 
+}
+
+/* タイトルのスタイル */
+.right-space h1 {
+    font-size: 1.5em; 
+    margin: 0;
+}
+
+/* ゴミ箱アイコンのスタイル */
+/* J.S.Pでid="delete-form"に紐づくbutton */
+.title-with-delete .delete-button.nav-button {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 4px; 
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex; 
+    align-items: center;
+    justify-content: center;
+    height: 32px; 
+    width: 32px;
+}
+.title-with-delete .delete-button.nav-button:hover {
+    background-color: #c82333;
+}
+.title-with-delete .delete-button.nav-button svg {
+    width: 20px; 
+    height: 20px;
+    stroke: currentColor; 
+    fill: none; 
+}
+
+/* フォームの縦並び設定 */
+.right-space form {
+    display: flex;
+    flex-direction: column;
+}
+
+/* ラベルと入力欄 */
+.right-space form label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 1.1em;
+}
+
+/* 入力欄・テキストエリアなど */
+.right-space input[type="text"],
+.right-space input[type="datetime-local"],
+.right-space textarea {
+    width: 100%;
+    padding: 0px 6px;
+    font-size: 1.1em;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    margin-top: 4px;
+    box-sizing: border-box;
+}
+
+/* datalist のドロップダウンも含む */
+.right-space input[list] {
+    padding-right: 24px;
+}
+
+/* textareaのサイズを固定（リサイズ不可） */
+.right-space textarea {
+    resize: none;
+    height: 80px;
+    line-height: 1.4;
+    font-size: 1.0em;
+}
+
+/*============================
+  開始/終了日時 横並び設定
+============================*/
+.right-space .datetime-group {
+    display: flex;
+    justify-content: space-between; 
+    gap: 15px; 
+    margin-bottom: 10px;
+}
+
+.right-space .datetime-group .datetime-label {
+    flex-grow: 1; 
+    display: flex; 
+    flex-direction: column; 
+    margin-bottom: 0;
+}
+
+/*============================
+  アクションエリア（更新・キャンセル）
+============================*/
+
+/* フォームアクションのコンテナ */
+.schedule-actions {
+    display: flex;
+    justify-content: flex-end; /* 全体を右に寄せる */
+    align-items: center;
+    margin-top: 20px; 
+    padding-top: 15px;
+    border-top: 1px solid #eee; 
+}
+
+/* 右側ナビゲーション（更新ボタンとキャンセルリンクが入る） */
+.action-right-nav {
+    margin: 0; 
+    padding: 0;
+}
+
+.action-right-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex; /* 子要素（li）を横並びにする */
+    align-items: center;
+    gap: 15px; /* ボタンとリンクの間の隙間 */
+}
+
+.action-right-nav ul li {
+    margin: 0;
+}
+
+/* 更新ボタン（テキスト）のスタイル */
+.update-button.nav-button {
+    width: auto; 
+    padding: 8px 12px;
+    font-size: 1.1em;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin: 0;
+}
+.update-button.nav-button:hover {
+    background-color: #0056b3;
+}
+
+/* キャンセルリンクのスタイル */
+.action-right-nav .cancel-link { 
+    font-size: 1.1em;
+    color: #6c757d; 
+    text-decoration: none;
+    display: inline-block;
+    padding: 8px 0; 
+    margin: 0; 
+}
+
+.action-right-nav .cancel-link:hover {
+    text-decoration: underline;
+    color: #495057;
+}
+
+/* 削除：不要になった元のaタグのスタイルは上書きされるか、このまま残します（今回のご提供CSSには該当箇所がありませんでした） */
+/* .right-space a {
+    font-size: 1.1em;
+    margin-top: 8px;
+    display: none; 
+}
+*/

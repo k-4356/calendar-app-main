@@ -1,0 +1,346 @@
+-- 6. events テーブル (個人イベント)
+-- 'testUser' の user_id, priority_id, color_id を取得し、イベントデータを挿入
+INSERT 
+    INTO events(group_id, user_id, priority_id, color_id, title, description, location, start_time, end_time) 
+    VALUES 
+    ( 
+        (SELECT group_id FROM groups WHERE group_name = '家族'), 
+        'testUser2', 
+        (SELECT priority_id FROM priorities WHERE priority_name = '高'), 
+        (SELECT color_id FROM colors WHERE default_name = 'Red'), 
+        '家族との時間', 
+        '家族で過ごす楽しい時間', 
+        '自宅', 
+        '2025-09-05 10:00:00+09', 
+        '2025-09-05 11:00:00+09'
+    ) , 
+    ( 
+        (SELECT group_id FROM groups WHERE group_name = '友人'), 
+        'testUser3', 
+        (SELECT priority_id FROM priorities WHERE priority_name = '中'), 
+        (SELECT color_id FROM colors WHERE default_name = 'Green'), 
+        '友人との食事', 
+        '美味しい食事を楽しむ', 
+        'お気に入りのカフェ', 
+        '2025-09-10 12:00:00+09', 
+        '2025-09-10 13:00:00+09'
+    ) , 
+    ( 
+        (SELECT group_id FROM groups WHERE group_name = '家族'), 
+        'testUser2', 
+        (SELECT priority_id FROM priorities WHERE priority_name = '低'), 
+        (SELECT color_id FROM colors WHERE default_name = 'Blue'), 
+        '趣味の時間', 
+        '新しい趣味に没頭する', 
+        '自宅', 
+        '2025-09-12 14:00:00+09', 
+        '2025-09-12 16:00:00+09'
+    ) , 
+    ( 
+        (SELECT group_id FROM groups WHERE group_name = '友人'), 
+        'testUser3', 
+        (SELECT priority_id FROM priorities WHERE priority_name = '高'), 
+        (SELECT color_id FROM colors WHERE default_name = 'Yellow'), 
+        '買い物', 
+        '日用品の買い出し', 
+        'スーパー', 
+        '2025-10-10 09:30:00+09', 
+        '2025-10-10 10:30:00+09'
+    ) , 
+    ( 
+        (SELECT group_id FROM groups WHERE group_name = '家族'), 
+        'testUser2', 
+        (SELECT priority_id FROM priorities WHERE priority_name = '中'), 
+        (SELECT color_id FROM colors WHERE default_name = 'Blue'), 
+        '散歩', 
+        '近所を散歩する', 
+        '公園', 
+        '2025-10-11 18:00:00+09', 
+        '2025-10-11 19:00:00+09'
+    ) , 
+    ( 
+        (SELECT group_id FROM groups WHERE group_name = '友人'), 
+        'testUser3', 
+        (SELECT priority_id FROM priorities WHERE priority_name = '低'), 
+        (SELECT color_id FROM colors WHERE default_name = 'Blue'), 
+        '映画鑑賞', 
+        '最新映画を観る', 
+        '映画館', 
+        '2025-10-28 15:00:00+09', 
+        '2025-10-28 16:00:00+09'
+    ) , 
+    ( 
+        (SELECT group_id FROM groups WHERE group_name = '家族'), 
+        'testUser2', 
+        (SELECT priority_id FROM priorities WHERE priority_name = '高'), 
+        (SELECT color_id FROM colors WHERE default_name = 'Orange'), 
+        '旅行計画', 
+        '次の旅行先を検討', 
+        '自宅', 
+        '2025-11-01 20:00:00+09', 
+        '2025-11-01 21:30:00+09'
+    ) , 
+    ( 
+        (SELECT group_id FROM groups WHERE group_name = '友人'), 
+        'testUser3', 
+        (SELECT priority_id FROM priorities WHERE priority_name = '中'), 
+        (SELECT color_id FROM colors WHERE default_name = 'Blue'), 
+        '読書会', 
+        '読書仲間との交流', 
+        '図書館', 
+        '2025-11-05 10:00:00+09', 
+        '2025-11-05 12:00:00+09'
+    ) , 
+    ( 
+        (SELECT group_id FROM groups WHERE group_name = '家族'), 
+        'testUser2', 
+        (SELECT priority_id FROM priorities WHERE priority_name = '低'), 
+        (SELECT color_id FROM colors WHERE default_name = 'Blue'), 
+        '料理教室', 
+        '新しいレシピに挑戦', 
+        '料理スタジオ', 
+        '2025-11-15 14:00:00+09', 
+        '2025-11-15 16:00:00+09'
+    ) , 
+    ( 
+        (SELECT group_id FROM groups WHERE group_name = '友人'), 
+        'testUser3', 
+        (SELECT priority_id FROM priorities WHERE priority_name = '高'), 
+        (SELECT color_id FROM colors WHERE default_name = 'Green'), 
+        '誕生日パーティー', 
+        '友人の誕生日を祝う', 
+        'レストラン', 
+        '2025-12-01 13:00:00+09', 
+        '2025-12-01 15:00:00+09'
+    ) , 
+    ( 
+        (SELECT group_id FROM groups WHERE group_name = '家族'), 
+        'testUser2', 
+        (SELECT priority_id FROM priorities WHERE priority_name = '中'), 
+        (SELECT color_id FROM colors WHERE default_name = 'Red'), 
+        'クリスマスパーティー', 
+        '家族とのパーティー', 
+        '自宅', 
+        '2025-12-24 19:00:00+09', 
+        '2025-12-24 23:00:00+09'
+    ) , 
+    ( 
+        (SELECT group_id FROM groups WHERE group_name = '友人'), 
+        'testUser3', 
+        (SELECT priority_id FROM priorities WHERE priority_name = '低'), 
+        (SELECT color_id FROM colors WHERE default_name = 'Yellow'), 
+        '大掃除', 
+        '年末の大掃除', 
+        '自宅', 
+        '2025-12-20 10:00:00+09', 
+        '2025-12-20 11:00:00+09'
+    ) , 
+    ( 
+        NULL, 
+        'testUser1', 
+        (SELECT priority_id FROM priorities WHERE priority_name = '高'), 
+        (SELECT color_id FROM colors WHERE default_name = 'Green'), 
+        '秋の友人との集まり', 
+        '友人との秋の集まり', 
+        '居酒屋', 
+        '2025-10-05 18:30:00+09', 
+        '2025-10-05 21:00:00+09'
+    ) , 
+    ( 
+        NULL, 
+        'testUser1', 
+        (SELECT priority_id FROM priorities WHERE priority_name = '中'), 
+        (SELECT color_id FROM colors WHERE default_name = 'Red'), 
+        '秋の神社参拝', 
+        '家族で秋の神社へ', 
+        '神社', 
+        '2025-10-01 10:00:00+09', 
+        '2025-10-01 12:00:00+09'
+    ) , 
+    ( 
+        NULL, 
+        'testUser1', 
+        (SELECT priority_id FROM priorities WHERE priority_name = '低'), 
+        (SELECT color_id FROM colors WHERE default_name = 'Blue'), 
+        '語学学習', 
+        'オンライン英会話', 
+        '自宅', 
+        '2025-10-15 14:00:00+09', 
+        '2025-10-15 17:00:00+09'
+    ) , 
+    ( 
+        NULL, 
+        'testUser1', 
+        (SELECT priority_id FROM priorities WHERE priority_name = '高'), 
+        (SELECT color_id FROM colors WHERE default_name = 'Orange'), 
+        '家族旅行', 
+        '温泉旅行', 
+        '温泉旅館', 
+        '2025-11-03 10:00:00+09', 
+        '2025-11-03 12:00:00+09'
+    ) , 
+    ( 
+        NULL, 
+        'testUser1', 
+        (SELECT priority_id FROM priorities WHERE priority_name = '中'), 
+        (SELECT color_id FROM colors WHERE default_name = 'Red'), 
+        '秋の特別なディナー', 
+        '秋の特別なディナー', 
+        '自宅', 
+        '2025-11-14 19:00:00+09', 
+        '2025-11-14 21:00:00+09'
+    ) , 
+    ( 
+        NULL, 
+        'testUser1', 
+        (SELECT priority_id FROM priorities WHERE priority_name = '低'), 
+        (SELECT color_id FROM colors WHERE default_name = 'Yellow'), 
+        '確定申告準備', 
+        '必要書類の整理', 
+        '自宅', 
+        '2025-11-25 09:00:00+09', 
+        '2025-11-25 10:00:00+09'
+    ) , 
+    ( 
+        NULL, 
+        'testUser1', 
+        (SELECT priority_id FROM priorities WHERE priority_name = '高'), 
+        (SELECT color_id FROM colors WHERE default_name = 'Yellow'), 
+        '引っ越し準備', 
+        '新居の荷造り', 
+        '自宅', 
+        '2025-12-10 10:00:00+09', 
+        '2025-12-11 12:00:00+09'
+    ) , 
+    ( 
+        NULL, 
+        'testUser1', 
+        (SELECT priority_id FROM priorities WHERE priority_name = '中'), 
+        (SELECT color_id FROM colors WHERE default_name = 'Green'), 
+        '冬のプレゼント選び', 
+        '冬のプレゼント選び', 
+        'デパート', 
+        '2025-12-05 16:00:00+09', 
+        '2025-12-05 18:00:00+09'
+    ) , 
+    ( 
+        NULL, 
+        'testUser1', 
+        (SELECT priority_id FROM priorities WHERE priority_name = '低'), 
+        (SELECT color_id FROM colors WHERE default_name = 'Yellow'), 
+        '断捨離', 
+        '不要品の整理', 
+        '自宅', 
+        '2025-12-20 11:00:00+09', 
+        '2025-12-20 12:00:00+09'
+    ) , 
+    ( 
+        NULL, 
+        'testUser1', 
+        (SELECT priority_id FROM priorities WHERE priority_name = '高'), 
+        (SELECT color_id FROM colors WHERE default_name = 'Yellow'), 
+        '引っ越し準備', 
+        '新居の荷造り', 
+        '自宅', 
+        '2025-12-28 09:00:00+09', 
+        '2025-12-28 17:00:00+09'
+    ) , 
+    ( 
+        NULL, 
+        'testUser1', 
+        (SELECT priority_id FROM priorities WHERE priority_name = '中'), 
+        (SELECT color_id FROM colors WHERE default_name = 'Green'), 
+        '送別会', 
+        '友人の送別会', 
+        'レストラン', 
+        '2025-12-31 18:00:00+09', 
+        '2025-12-31 20:00:00+09'
+    ) , 
+    ( 
+        NULL, 
+        'testUser1', 
+        (SELECT priority_id FROM priorities WHERE priority_name = '高'), 
+        (SELECT color_id FROM colors WHERE default_name = 'Orange'), 
+        '家族旅行', 
+        '長期休暇の旅行', 
+        '海外', 
+        '2025-09-29 10:00:00+09', 
+        '2025-10-01 17:00:00+09'
+    ) , 
+    ( 
+        (SELECT group_id FROM groups WHERE group_name = '友人'), 
+        'testUser3', 
+        (SELECT priority_id FROM priorities WHERE priority_name = '中'), 
+        (SELECT color_id FROM colors WHERE default_name = 'Green'), 
+        '週末キャンプ', 
+        '友人とのキャンプ', 
+        'キャンプ場', 
+        '2025-10-20 15:00:00+09', 
+        '2025-10-21 12:00:00+09'
+    ) , 
+    ( 
+        NULL, 
+        'testUser1', 
+        (SELECT priority_id FROM priorities WHERE priority_name = '低'), 
+        (SELECT color_id FROM colors WHERE default_name = 'Blue'), 
+        'アルバム整理', 
+        '思い出の写真を整理', 
+        '自宅', 
+        '2025-09-18 09:00:00+09', 
+        '2025-09-18 17:00:00+09'
+    ) , 
+    ( 
+        NULL, 
+        'testUser1', 
+        (SELECT priority_id FROM priorities WHERE priority_name = '高'), 
+        (SELECT color_id FROM colors WHERE default_name = 'Red'), 
+        '誕生日パーティー', 
+        '家族の誕生日を祝う', 
+        '自宅', 
+        '2025-09-22 19:00:00+09', 
+        '2025-09-22 22:00:00+09'
+    ) , 
+    ( 
+        (SELECT group_id FROM groups WHERE group_name = '家族'), 
+        'testUser2', 
+        (SELECT priority_id FROM priorities WHERE priority_name = '中'), 
+        (SELECT color_id FROM colors WHERE default_name = 'Orange'), 
+        '旅行', 
+        '国内旅行', 
+        '観光地', 
+        '2025-11-15 09:00:00+09', 
+        '2025-11-17 18:00:00+09'
+    ) , 
+    ( 
+        (SELECT group_id FROM groups WHERE group_name = '家族'), 
+        'testUser2', 
+        (SELECT priority_id FROM priorities WHERE priority_name = '高'), 
+        (SELECT color_id FROM colors WHERE default_name = 'Red'), 
+        '家族会議', 
+        '家族の予定調整', 
+        '自宅', 
+        '2025-11-15 10:00:00+09', 
+        '2025-11-15 11:00:00+09'
+    ) , 
+    ( 
+        (SELECT group_id FROM groups WHERE group_name = '家族'), 
+        'testUser3', 
+        (SELECT priority_id FROM priorities WHERE priority_name = '中'), 
+        (SELECT color_id FROM colors WHERE default_name = 'Orange'), 
+        '家族旅行計画', 
+        '旅行先の検討と予約', 
+        '自宅', 
+        '2025-10-16 14:00:00+09', 
+        '2025-10-16 16:00:00+09'
+    ) , 
+    ( 
+        (SELECT group_id FROM groups WHERE group_name = '友人'), 
+        'testUser1', 
+        (SELECT priority_id FROM priorities WHERE priority_name = '高'), 
+        (SELECT color_id FROM colors WHERE default_name = 'Green'), 
+        '友人との飲み会', 
+        '近況報告と交流', 
+        '居酒屋', 
+        '2025-11-17 09:00:00+09', 
+        '2025-11-17 12:00:00+09'
+    );

@@ -1,0 +1,109 @@
+/* --------------------------------------- */
+/* レイアウト全体用スタイル */
+/* --------------------------------------- */
+.main-content {
+    display: flex; 
+    flex-grow: 1;
+}
+
+header {
+    min-width: 1500px;
+}
+
+/* カレンダーのコンテナ */
+.container {
+    width: 1000px;
+    margin: 10px 0 0 0; 
+    min-width: 800px;
+    flex-grow: 1;
+}
+
+/* --------------------------------------- */
+/* 右側：直近の予定リスト */
+/* --------------------------------------- */
+.event-list {
+    width: 300px;
+    min-width: 250px;
+    margin: 10px 20px 0 20px;
+}
+
+.event-list h2 {
+    font-size: 1.5em;
+    margin-bottom: 10px;
+    font-weight: bold;
+    color: #252a34;
+}
+
+.event-list ul {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    list-style: none;
+    padding: 0;
+    width: 100%;
+}
+
+.no-events {
+    color: #777;
+    margin-top: 20px;
+    text-align: center;
+}
+
+/* --------------------------------------- */
+/* 各イベントアイテムの見た目 */
+/* --------------------------------------- */
+.event-item {
+    border: solid 2px #155792; /* 藍色の枠線 */
+    border-radius: 12px;
+    height: 90px;
+    width: 100%;
+    transition: box-shadow 0.2s ease;
+    background-color: #ffffffd8;
+}
+
+.event-item:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.event-link {
+    text-decoration: none;
+    color: inherit;
+    display: flex; 
+    flex-direction: column; 
+    justify-content: center; 
+    height: 100%;
+    padding: 10px 15px; 
+    box-sizing: border-box;
+}
+
+/* --------------------------------------- */
+/* 日付＋時間＋タイトルの表示行 */
+/* --------------------------------------- */
+.event-detail-line {
+    display: flex;
+    gap: 12px;
+    font-size: 1em;
+    flex-wrap: wrap;
+}
+
+/* 日時範囲 (1行目) のスタイル */
+.event-time-range {
+    /* 1行目全体を使って折り返しを促す */
+    width: 100%; 
+    font-weight: bold; 
+    color: #333;
+    flex-shrink: 0;
+}
+
+
+/* タイトル：省略表示対応 */
+.event-title-text {
+    flex-grow: 1;
+    color: #000000;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: inline-block;
+    width: auto;
+    font-weight: bold;
+}

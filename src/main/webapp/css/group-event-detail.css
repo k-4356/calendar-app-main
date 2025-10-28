@@ -1,0 +1,329 @@
+body {
+    min-width: 1400px;
+}
+.container {
+    margin: 10px 0 0 0;
+}
+.right-space {
+    display: flex;
+    width: 690px;
+    justify-content: space-around;
+}
+.event-form {
+    width: 340px;
+    min-width: 300px;
+    height: 630px;
+    font-size: 0.73em;
+    box-shadow: 0 0 6px rgba(0,0,0,0.1);
+    border-radius: 6px;
+    padding: 10px;
+}
+/* --- タイトルとゴミ箱アイコンの横並び --- */
+.title-with-delete {
+    display: flex;
+    justify-content: space-between; /* 両端に配置 */
+    align-items: center; /* 垂直方向中央揃え */
+    margin-bottom: 20px; 
+}
+
+/* タイトルのスタイル */
+.right-space h1 {
+    font-size: 1.5em; 
+    margin: 0;
+}
+
+/* ゴミ箱アイコンのスタイル */
+.title-with-delete .delete-button.nav-button {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 4px; 
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex; 
+    align-items: center;
+    justify-content: center;
+    height: 32px; 
+    width: 32px;
+}
+.title-with-delete .delete-button.nav-button:hover {
+    background-color: #c82333;
+}
+.title-with-delete .delete-button.nav-button svg {
+    width: 20px; 
+    height: 20px;
+    stroke: currentColor; 
+    fill: none; 
+}
+
+/* フォームの縦並び設定 */
+.right-space form {
+    display: flex;
+    flex-direction: column;
+}
+
+.label-name {
+    font-weight: bold;
+    font-size: 1.2em;
+}
+/* ラベルと入力欄 */
+.right-space form label {
+    display: block;
+    margin-bottom: 10px;
+}
+
+/* 入力欄・テキストエリアなど */
+/* width: 100% なので、.right-space のコンテンツ幅 330px に収まる */
+.right-space input[type="text"],
+.right-space input[type="datetime-local"],
+.right-space textarea,
+.right-space select { /* select要素にも適用 */
+    width: 100%;
+    padding: 0px 6px;
+    font-size: 1.1em !important;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    margin-top: 4px;
+    box-sizing: border-box;
+}
+
+/* datalist のドロップダウンも含む */
+.right-space input[list] {
+    padding-right: 24px;
+}
+
+/* textareaのサイズを固定（リサイズ不可） */
+.right-space textarea {
+    resize: none;
+    height: 80px;
+    line-height: 1.4;
+    font-size: 1.0em;
+}
+
+/*============================
+  アクションエリア（更新・キャンセル）
+============================*/
+
+/* フォームアクションのコンテナ */
+.schedule-actions {
+    display: flex;
+    justify-content: flex-end; /* 全体を右に寄せる */
+    align-items: center;
+    margin-top: 7px; 
+    padding-top: 10px;
+    border-top: 1px solid #eee; 
+}
+
+/* 右側ナビゲーション（更新ボタンとキャンセルリンクが入る） */
+.action-right-nav {
+    margin: 0; 
+    padding: 0;
+}
+
+.action-right-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex; /* 子要素（li）を横並びにする */
+    align-items: center;
+    gap: 15px; /* ボタンとリンクの間の隙間 */
+}
+
+.action-right-nav ul li {
+    margin: 0;
+}
+
+/* 更新ボタン（テキスト）のスタイル */
+.update-button.nav-button {
+    width: auto; 
+    padding: 8px 12px;
+    font-size: 1.1em;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin: 0;
+}
+.update-button.nav-button:hover {
+    background-color: #0056b3;
+}
+
+/* キャンセルリンクのスタイル */
+.action-right-nav .cancel-link { 
+    font-size: 1.1em;
+    color: #6c757d; 
+    text-decoration: none;
+    display: inline-block;
+    padding: 8px 0; 
+    margin: 0; 
+}
+
+.action-right-nav .cancel-link:hover {
+    text-decoration: underline;
+    color: #495057;
+}
+
+.chat-area {
+    width: 320px;
+    min-width: 230px;
+    height: 620px;
+    padding: 0;
+    overflow: hidden;
+    max-width: 400px;
+    /* margin: 20px auto 0 auto;  */
+    font-size: 80%;
+}
+
+.system {
+    color: gray;
+    font-style: italic;
+}
+
+/* 以下チャット参考ページコピー */
+
+/* タイトル部分 */
+.chat-area .chat-title {
+    background: #273246;
+    border-radius: 10px 10px 0 0;
+    padding: 10px;
+    text-align: center;
+    font-size: 150%;
+    color: #ffffff;
+}
+
+/* 会話部分 */
+.chat-area .chat-contents {
+    padding: 10px;
+    overflow: hidden;
+    line-height: 135%;
+    background: #7494c0;
+}
+
+.chat-area .chat-scroll {
+    height: 520px;
+    overflow-y: scroll;
+}
+
+/* 相手の会話 */
+.chat-area .other {
+    width: 100%;
+    position: relative;
+    display: block;
+    margin: 5px;
+    clear: both;
+}
+
+.chat-area .other .other-text {
+    margin-left: 10px;
+    max-width: 80%;
+}
+
+.chat-area .other .other-text .name {
+    font-size: 80%;
+    color: #ffffff;
+}
+
+.chat-area .other .other-text .time {
+    font-size: 40%;
+    color: #ffffff;
+}
+
+.chat-area .other .text {
+    margin: 0;
+    position: relative;
+    padding: 10px;
+    border-radius: 10px 10px 10px 0px;
+    background-color: #ffffff;
+    margin-bottom: 2px;
+}
+
+/* 自分の会話 */
+.chat-area .mine {
+    width: 100%;
+    max-width: 80%;
+    position: relative;
+    display: block;
+    margin: 5px;
+    clear: both;
+    float: right;
+}
+
+.chat-area .mine .mine-text {
+    margin-right: 10px;
+}
+
+.chat-area .mine .mine-text .name {
+    font-size: 80%;
+    color: #ffffff;
+    text-align: right;
+}
+
+.chat-area .mine .mine-text .time {
+    font-size: 40%;
+    color: #ffffff;
+    text-align: right;
+}
+
+/* コメントエリア */
+.chat-area .mine .text {
+    padding: 10px;
+    border-radius: 10px 10px 0px 10px;
+    background-color: #8de055;
+    margin: 0;
+}
+
+.chat-area .chat-scroll > div:last-child .text {
+    margin-bottom: 5px;
+}
+
+/* 入力部分 */
+.chat-area .chat-input {
+    background: #a0a3aa;
+    border-radius: 0 0 10px 10px;
+    padding: 10px;
+    width: 100%;
+    white-space: nowrap;
+}
+
+.chat-area .chat-input input {
+    padding: 5px 40px 5px 5px;
+    border-radius: 10px;
+    border-style: none;
+}
+
+.chat-area .chat-input .name {
+    width: 20%;
+    float: left;
+}
+
+.chat-area .chat-input .msg {
+    width: 50%;
+    float: left;
+}
+
+.chat-area .chat-input button {
+    padding: 5px 10px;
+    border-radius: 5px;
+    border-style: none;
+    margin-right: 5px;
+    margin-left: 10px;
+    color: #606165;
+}
+
+.chat-area .chat-input button:hover {
+    opacity: 0.5;
+}
+
+.chat-area .chat-contents .sub-text {
+    display: flex;
+    gap: 20px;
+}
+.chat-area .chat-contents .mine .sub-text {
+    justify-content: flex-end;
+}
+
+.chat-area .input-area {
+    display: flex;
+    justify-content: space-around;
+}

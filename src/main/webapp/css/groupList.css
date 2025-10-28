@@ -1,0 +1,223 @@
+/* -------------------------------------- */
+/* グループ一覧用デザイン */
+/* -------------------------------------- */
+
+/* 画面全体とコンテナの基本設定 */
+body {
+    background-color: #f7f7f7;
+}
+
+/* グループ作成ボタン (変更なし) */
+.standard-btn {
+    display: inline-block;
+    width: 100%;
+    max-width: 150px;
+    padding: 12px;
+    background-color: var(--primary-color, #007bff); 
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: center;
+    transition: background-color 0.2s, transform 0.1s;
+    box-shadow: 0 4px 6px rgba(0, 123, 255, 0.3);
+    box-sizing: border-box;
+}
+
+.standard-btn:hover {
+    background-color: var(--primary-dark, #0056b3);
+    box-shadow: 0 6px 8px rgba(0, 123, 255, 0.4);
+    transform: translateY(-1px);
+}
+
+.standard-btn:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* ------------------------- */
+/* レイアウト制御 (横並び配置) */
+/* ------------------------- */
+
+main {
+    display: flex;
+    flex-grow: 1; 
+    /* min-height: calc(100vh - 70px);  */
+    height: calc(100vh - 70px); /* 画面の高さからヘッダー分を引いたサイズに固定 (変更なし) */
+    align-items: center; /* 垂直方向の中央揃えを維持 */
+    justify-content: center;
+}
+
+/* カードコンテナとボタンエリアを横に並べる */
+.center-area {
+    flex-grow: 1; 
+    display: flex;
+    justify-content: center;
+    padding: 0 20px; /* 左右に少しパディングを追加 */
+    gap: 30px;
+    margin: 20px auto; /* 上下のマージンを少し調整 */
+    max-width: 1000px;
+    
+    /* 画面全体でスクロールを避けるため、高さを制限 */
+    max-height: calc(100vh - 70px - 40px); /* mainの高さからcenter-areaの上下margin(20px+20px)を引く */
+    
+    align-items: flex-start;
+}
+
+/* 中央の白く丸いカードのデザイン */
+.content-card {
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15); 
+    width: 650px;
+    max-width: 650px; 
+    margin: 0;
+    padding: 30px;
+    box-sizing: border-box;
+    display: flex; 
+    flex-direction: column;
+
+    /* カードの最大高さをビューポートに合わせて動的に設定 */
+    height: 100%; /* flexアイテムとして高さをいっぱいに使う */
+    max-height: calc(100vh - 70px - 40px); /* center-areaのmax-heightと同じにする */
+}
+
+/* --- カード内の要素調整 (変更なし) --- */
+.content-card h1 {
+    text-align: center;
+    font-size: 26px;
+    color: #252a34;
+    margin-bottom: 20px; 
+    padding: 0;
+    border-bottom: none;
+}
+
+.content-card p {
+    text-align: center;
+    padding: 10px 0;
+    line-height: 1.6;
+}
+
+/* --------------------------------- */
+/* グループリスト部分のスクロールバー化 */
+/* --------------------------------- */
+
+.list-scroll-container {
+    flex-grow: 1; 
+    overflow-y: auto; 
+    padding-right: 15px; 
+}
+
+/* 区切り線の調整 */
+.content-card hr {
+    border: 0;
+    border-top: 1px solid #e0e0e0;
+    margin: 30px 0;
+}
+
+/* ---------------------- */
+/* グループ作成ボタンの配置 */
+/* ---------------------- */
+
+.create-button-area {
+    display: flex;
+    justify-content: flex-start;
+    margin: 0;
+}
+
+.create-button-area form {
+    width: auto;
+}
+
+.create-button-area .standard-btn {
+    width: auto;
+    min-width: 180px;
+    max-width: none;
+    font-size: 1.05rem;
+}
+
+/* その他グループリストのデザイン（変更なし） */
+.content-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.group-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    
+    margin-bottom: 15px; 
+    padding: 15px 20px; 
+    border: 2px solid #ffb36b; 
+    border-radius: 8px; 
+    background-color: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    transition: box-shadow 0.2s;
+}
+
+.group-item:hover {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.group-item a.group-name-link {
+    flex-grow: 1;
+    margin-right: 20px; 
+    font-weight: 700; 
+    color: #252a34; 
+    font-size: 1.2em;
+    text-decoration: none;
+}
+
+.group-item a.group-name-link:hover {
+    color: #007bff; 
+    text-decoration: underline;
+}
+
+/* --------- */
+/* 更新ボタン */
+/* --------- */
+.group-item a.update-link {
+    color: white; 
+    text-decoration: none; 
+    margin-right: 10px; 
+    font-size: 0.9em; 
+    font-weight: 600;
+    
+    background-color: #007bff; 
+    padding: 8px 15px; 
+    border-radius: 4px;
+    
+    transition: background-color 0.2s;
+}
+
+.group-item a.update-link:hover {
+    text-decoration: none; 
+    background-color: #0056b3; 
+}
+
+/* --------------- */
+/* 削除ボタンの調整 */
+/* --------------- */
+.delete-form-group {
+    margin-left: 0;
+}
+
+.delete-form-group button {
+    background-color: #dc3545;
+    color: white;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9em;
+    font-weight: 600;
+}
+
+.delete-form-group button:hover {
+    background-color: #c82333;
+}

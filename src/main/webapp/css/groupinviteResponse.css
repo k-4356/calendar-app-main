@@ -1,0 +1,64 @@
+
+main {
+    display: flex; 
+}
+
+
+.container {
+  
+    max-width: 600px;
+    margin: 40px auto; /* 上下にマージン、左右は自動で中央寄せ */
+    padding: 20px;
+}
+
+.invite-actions {
+    display: flex;
+    justify-content: center; /* フォーム（ボタン）を中央に配置 */
+    gap: 20px; /* フォーム間のスペース */
+    margin-top: 30px;
+}
+
+
+.invite-actions form {
+    padding: 10px 30px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 20px;
+}
+
+.invite-actions button {
+    padding: 10px 30px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 20px;
+    border: 1px solid #007bff;
+    background-color: #007bff;
+    color: white;
+
+}
+
+/* その他の要素の装飾 */
+.invite-details {
+    text-align: center; /* テキストを中央寄せ */
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+}
+
+.message {
+    text-align: center;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+}
+.error {
+    background-color: #fdd;
+    border: 1px solid #f00;
+    color: #c00;
+}
+.info {
+    background-color: #eef;
+    border: 1px solid #00f;
+    color: #005;
+}

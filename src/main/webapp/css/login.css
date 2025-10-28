@@ -1,0 +1,92 @@
+/* ログイン画面専用のスタイル */
+
+/* 1. ボディのレイアウト: 中央寄せ */
+body {
+    /* 共通CSSの body を上書きし、縦方向に中央寄せを維持 */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding-top: 80px; /* ヘッダーの高さ＋αのスペース */
+    box-sizing: border-box;
+}
+
+/* 2. メインコンテナ（ログインフォームのカード）のデザイン */
+.container {
+    /* 共通CSSの .container-account と異なるため */
+    background-color: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    max-width: 450px; 
+    width: 90%;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.container h1 {
+    /* 共通CSSの .container-account h2 と異なるため */
+    font-size: 1.8rem;
+    color: #333333; 
+    margin-bottom: 30px;
+    font-weight: 700;
+    border-bottom: 1px solid var(--border-color, #dddddd);
+    padding-bottom: 15px;
+}
+
+form {
+    text-align: center;
+}
+
+.container form .standard-btn {
+    margin: 0 auto; /* ボタンのブロック要素を中央寄せにする */
+}
+
+/* 3. リンクエリアのスタイル */
+.link-area {
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 1px dashed var(--border-color, #dddddd);
+}
+
+.link-area a {
+    color: var(--primary-color, #007bff);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.link-area a:hover {
+    color: var(--primary-dark, #0056b3);
+    text-decoration: underline;
+}
+
+/* 4. スマートフォン向けのレスポンシブ対応 */
+@media (max-width: 600px) {
+    .container {
+        padding: 25px;
+        max-width: 100%;
+        margin-left: 10px;
+        margin-right: 10px;
+    }
+
+    /* フォーム要素を縦並びにするためのレイアウト上書き */
+    .form-group-login {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .login-label {
+        width: 100%;
+        text-align: left;
+        margin-right: 0;
+        margin-bottom: 5px;
+    }
+
+    .login-input {
+        width: 100%;
+    }
+}

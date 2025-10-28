@@ -1,0 +1,83 @@
+/* ログアウト確認画面固有のスタイル (logout.css) */
+
+/* 1. ボディのレイアウト: 共通CSSの body を上書きして、縦方向のパディングのみを追加 */
+body {
+    /* 共通CSSの body を上書き */
+    padding-top: 50px; 
+}
+
+/* 2. メインコンテナ: カードデザイン */
+.container {
+    background-color: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    max-width: 400px; /* 固有の設定 */
+    width: 90%;
+    text-align: center;
+}
+
+.container h1 {
+    font-size: 1.5rem;
+    color: #333333; /* 共通CSSの#252a34と異なるため固有に残す */
+    margin-bottom: 30px;
+    font-weight: 700;
+}
+
+/* 3. フォーム: ボタンを横並びにするレイアウト (共通CSSの .button-group-account に相当する機能) */
+form {
+    display: flex; 
+    justify-content: center; 
+    gap: 20px; 
+    margin-top: 20px;
+}
+
+/* 4. 標準ボタン (.standard-btn) の幅調整と上書き */
+.container form .standard-btn {
+    width: 45%;
+    max-width: none; /* flexアイテムとして機能させるため解除 */
+    box-shadow: none; /* シンプルにするためシャドウを削除 */
+}
+
+
+/* 5. 「いいえ（戻る）」ボタン: 独自のデザイン */
+.no-btn {
+    /* standard-btnと同じ基本プロパティを再定義 */
+    display: block;
+    cursor: pointer;
+    text-align: center;
+    transition: background-color 0.2s, transform 0.1s;
+
+    width: 45%; /* standard-btnに合わせて幅を調整 */
+    max-width: none; /* standard-btnに合わせて解除 */
+    
+    background-color: #f0f0f0; 
+    color: #555555;
+    border: 1px solid #cccccc;
+    box-shadow: none;
+    
+    /* common.cssのstandard-btnから継承される要素を上書き */
+    border-radius: 8px;
+    padding: 12px 15px; 
+    font-size: 0.95rem; 
+}
+
+.no-btn:hover {
+    background-color: #e0e0e0;
+    color: #333333;
+    border-color: #bbbbbb;
+    transform: none; /* standard-btnのtransformを上書き */
+    box-shadow: none;
+}
+
+/* 6. スマートフォン向けの調整 */
+@media (max-width: 480px) {
+    form {
+        flex-direction: column; 
+        gap: 10px;
+    }
+    .container form .standard-btn,
+    .no-btn {
+        width: 100%; 
+    }
+}
